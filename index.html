@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bot Lab · RENOVAR TECH</title>
+<meta name="theme-color" content="#000000">
+<script>try{if(localStorage.getItem("theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@200..700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/lab.css">
+</head>
+<body>
+<header class="top">
+  <div class="strip"><div class="wrap">
+    <span>Start <b>$700</b></span>
+    <span>2026 on <b>real ticks</b></span>
+    <span>100 ms delay</span>
+    <a href="https://harxh-v35-website.vercel.app" target="_blank" rel="noopener">Main site</a>
+  </div></div>
+  <div class="wrap nav">
+    <a class="brand" href="#"><img class="ld" src="assets/logo-dark.svg" width="456" height="100" alt="RENOVAR TECH"><img class="ll" src="assets/logo-light.svg" width="456" height="100" alt="RENOVAR TECH"></a>
+    <nav class="links" aria-label="Sections">
+      <a href="#stack">3D view</a>
+      <a href="#sim">Simulate</a>
+      <a href="#months">Months</a>
+      <a href="#bots">Each bot</a>
+    </nav>
+    <div class="theme" role="group" aria-label="Colour theme">
+      <button type="button" data-set="light" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.9"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span>Light</span></button>
+      <button type="button" data-set="dark" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg><span>Dark</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Bot lab</h1>
+      <p class="lede">Five bots, $700 each, every trade of 2026 on real ticks. Stack their curves in 3D, then run them together on one account.</p>
+      <div class="btn-row"><a class="btn btn-a" href="#sim">Simulate one account</a><a class="btn btn-b" href="#stack">See the 3D view</a></div>
+    </div>
+    <div class="board lab-board" id="board"></div>
+  </div>
+</section>
+
+<section class="s" id="stack">
+  <div class="wrap">
+    <div class="head"><h2>Stack the curves</h2><p class="lede">Each layer is one bot on its own $700 account. Tick bots on and off, drag to turn the chart, scroll to zoom.</p></div>
+    <div class="desk">
+      <div class="dtop"><div class="pick" id="pick" role="group" aria-label="Bots"></div></div>
+      <div class="bar3d">
+        <div class="seg" id="mode" role="group" aria-label="What to show"><button type="button" data-v="bots" aria-pressed="true">Bots alone</button><button type="button" data-v="mc" aria-pressed="false">One account (simulated)</button></div>
+        <div class="seg" id="scale" role="group" aria-label="Scale"><button type="button" data-v="lin" aria-pressed="false">Dollars</button><button type="button" data-v="log" aria-pressed="true">Log</button></div>
+        <div class="seg" id="spin" role="group" aria-label="Turning"><button type="button" data-v="on" aria-pressed="true">Auto turn</button><button type="button" data-v="off" aria-pressed="false">Hold</button></div>
+      </div>
+      <div class="stage"><canvas id="c3d" aria-label="3D chart of the bots' equity curves"></canvas><div class="tip" id="tip3d" hidden></div></div>
+      <p class="fine stagenote" id="note3d"></p>
+    </div>
+  </div>
+</section>
+
+<section class="s mist" id="sim">
+  <div class="wrap">
+    <div class="head"><h2>One $700 account</h2><p class="lede">All ticked bots trade the same balance, so each lot grows with the shared account. 400 runs shuffle the order of the 2026 trades to show good and bad luck.</p></div>
+    <div class="desk">
+      <div class="simbar">
+        <button class="btn btn-y" id="run" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><span>Simulate on one $700 account</span></button>
+        <label class="sw"><input type="checkbox" id="weak"><span class="knob"></span><span>Live is weaker: every win pays 25% less</span></label>
+        <span class="riskline" id="riskline"></span>
+      </div>
+      <div class="tiles" id="t1"></div>
+      <div class="tiles" id="t2"></div>
+      <div class="dview">
+        <div class="fanhead"><b>400 runs on one account</b><span class="legend"><i class="lg-med"></i>Median <i class="lg-band"></i>8 in 10 runs <i class="lg-act"></i>2026 as it happened</span></div>
+        <div class="fanbox"><canvas id="fan" aria-label="Monte Carlo fan chart"></canvas><div class="fanempty" id="fanempty">Press <b>Simulate</b> to run the bots together.</div></div>
+        <p class="fine" style="margin-top:12px">Log scale: each line up is 10 times more money. Above about $100,000 the broker's largest lot and real fills would slow the growth down, so treat the top of the chart as a ceiling, not a promise.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="months">
+  <div class="wrap">
+    <div class="head"><h2>Month by month</h2><p class="lede">When one bot has a flat or losing month, the others usually carry the account. The last column is the ticked bots on one account, in the real 2026 order.</p></div>
+    <div class="tablewrap"><table class="mtab" id="mtab"></table></div>
+  </div>
+</section>
+
+<section class="s" id="bots">
+  <div class="wrap">
+    <div class="head"><h2>Each bot alone</h2><p class="lede">Every bot tested on its own $700 account in MetaTrader 5, with the lot growing with the balance.</p></div>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="wrap"><p class="fine">All results are backtests from 1 Jan to 22 Dec 2026 on Exness real ticks with a 100 ms delay, starting at $700. The one-account simulation replays each bot's closed trades as a % of the balance; losses on open trades are not counted, so live drops can be deeper. 2026 was a strong year for gold and Bitcoin: plan on about half of these results live. Trading with leverage can lose all your money.</p></div>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap"><img class="ld" src="assets/logo-dark.svg" width="228" height="50" alt="RENOVAR TECH"><img class="ll" src="assets/logo-light.svg" width="228" height="50" alt="RENOVAR TECH"><span>Better models. Brighter markets.</span></div></footer>
+
+<script src="assets/lab-data.js"></script>
+<script src="assets/lab.js"></script>
+</body>
+</html>
