@@ -1,0 +1,38 @@
+/* Robustness page: extends site.css + lab.css */
+.rb-board .cell{cursor:pointer;display:grid;gap:8px;align-content:start}
+.rb-board .cell .nm{font-weight:600;font-size:1.08rem}
+.rb-board .grade{display:inline-flex;align-items:center;gap:7px;font-weight:600;font-size:.98rem}
+.rb-board .grade::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
+.g-strong{color:var(--green)} .g-good{color:var(--yellow)} .g-weak,.g-unproven{color:#E8B450} .g-fragile{color:var(--bad)}
+:root[data-theme="light"] :is(.g-weak,.g-unproven){color:#9A6400}
+.rb-board .dots{display:flex;gap:6px;flex-wrap:wrap}
+.rb-board .dots span{font-size:.86rem;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 7px 0}
+.rb-board .dots span.ok{color:var(--ink)} .rb-board .dots span.no{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 45%,var(--line))}
+.rb-board .wide{grid-column:1/-1;background:var(--mist)}
+.legend i.ln{width:22px;height:0;border-top:3px solid var(--yellow);border-radius:0}
+.legend i.ln.act{border-top:2px dashed var(--ink)}
+.legend i.ln.bad{border-top:2px dashed var(--bad)}
+.legend i.sq{width:14px;height:12px;border:0;margin-bottom:-1px}
+.legend i.sq.b1{background:var(--band)} .legend i.sq.b2{background:color-mix(in srgb,var(--yellow) 40%,var(--band))}
+.rb-two{display:grid;grid-template-columns:1.55fr 1fr}
+.rb-two>.dview+.dview{border-left:1px solid var(--line)}
+@media (max-width:980px){.rb-two{grid-template-columns:1fr}.rb-two>.dview+.dview{border-left:0;border-top:1px solid var(--line)}}
+.rb-panel{border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+.fanbox.tall{height:clamp(380px,52vh,520px)}
+.rb-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+@media (max-width:980px){.rb-grid{grid-template-columns:1fr}}
+.rb-card{background:var(--card);padding:22px 24px 20px;display:grid;gap:10px;align-content:start}
+.rb-card .top1{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.rb-card h3{font-size:1.35rem;font-weight:600}
+.rb-card .tag{font-size:.95rem;color:var(--muted)}
+.rb-card .cv{position:relative;height:240px}
+.rb-card .cv.sm{height:200px}
+.rb-card canvas{position:absolute;inset:0;width:100%;height:100%}
+.rb-card ul{margin:0;padding-left:18px;color:var(--muted);line-height:1.45;font-size:1rem}
+.rb-card ul b{color:var(--ink);font-weight:600}
+.rb-card .say{color:var(--ink);line-height:1.45}
+.rb-how{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.rb-how h3{font-size:1.15rem;font-weight:600;margin-bottom:6px}
+.rb-how p{color:var(--muted);line-height:1.5}
+@media (max-width:980px){.rb-how{grid-template-columns:1fr 1fr}}
+#mcpick button .nm{font-weight:600}

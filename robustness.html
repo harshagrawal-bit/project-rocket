@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robustness check · Bot Lab · RENOVAR TECH</title>
+<meta name="theme-color" content="#000000">
+<script>try{if(localStorage.getItem("theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@200..700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/lab.css">
+<link rel="stylesheet" href="assets/robust.css">
+</head>
+<body>
+<header class="top">
+  <div class="strip"><div class="wrap">
+    <span>Monte Carlo <b>3,000 runs</b> a bot</span>
+    <span>Walk-forward <b>2018-2026</b></span>
+    <span><b>63</b> MT5 setting tests</span>
+    <a href="index.html">Back to Bot Lab</a>
+  </div></div>
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><img class="ld" src="assets/logo-dark.svg" width="456" height="100" alt="RENOVAR TECH"><img class="ll" src="assets/logo-light.svg" width="456" height="100" alt="RENOVAR TECH"></a>
+    <nav class="links" aria-label="Sections">
+      <a href="#verdict">Verdict</a>
+      <a href="#mc">Monte Carlo</a>
+      <a href="#stress">Stress</a>
+      <a href="#oos">Walk-forward</a>
+      <a href="#sens">Sensitivity</a>
+    </nav>
+    <div class="theme" role="group" aria-label="Colour theme">
+      <button type="button" data-set="light" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.9"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span>Light</span></button>
+      <button type="button" data-set="dark" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg><span>Dark</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero rb-hero" id="verdict">
+  <div class="wrap">
+    <div>
+      <h1>Robustness check</h1>
+      <p class="lede">Is the Bot Lab's 2026 result luck, or an edge? Each bot faces four tests: Monte Carlo, stress, walk-forward on years it never saw, and changed settings.</p>
+      <div class="btn-row"><a class="btn btn-a" href="#mc">Start with Monte Carlo</a><a class="btn btn-b" href="index.html">Back to Bot Lab</a></div>
+    </div>
+    <div class="board rb-board" id="vboard"></div>
+  </div>
+</section>
+
+<section class="s" id="mc">
+  <div class="wrap">
+    <div class="head"><h2>Monte Carlo</h2><p class="lede">3,000 alternative 2026s for each bot. Each run draws the year's real trades again in a random mix, so some runs get more losers and some get more winners.</p></div>
+    <div class="desk">
+      <div class="dtop"><div class="pick" id="mcpick" role="group" aria-label="Bot"></div></div>
+      <div class="tiles" id="mct1"></div>
+      <div class="rb-two">
+        <div class="dview"><div class="fanhead"><b>3,000 runs from $700</b><div class="legend"><span><i class="ln med"></i>Median</span><span><i class="sq b2"></i>Middle half</span><span><i class="sq b1"></i>9 in 10 runs</span><span><i class="ln act"></i>2026 as it happened</span></div></div><div class="fanbox"><canvas id="mcfan" aria-label="Monte Carlo fan chart"></canvas></div></div>
+        <div class="dview"><div class="fanhead"><b>Worst drop in each run</b><div class="legend"><span><i class="ln bad"></i>$200 of $700 (28.6%)</span></div></div><div class="fanbox"><canvas id="mcdd" aria-label="Drawdown histogram"></canvas></div></div>
+      </div>
+      <p class="fine stagenote" id="mcnote"></p>
+    </div>
+  </div>
+</section>
+
+<section class="s mist" id="stress">
+  <div class="wrap">
+    <div class="head"><h2>Stress tests</h2><p class="lede">What happens to the typical run when live trading is worse than the test? Bars show the median end balance from $700 (log scale).</p></div>
+    <div class="dview rb-panel"><div class="fanhead"><b>Median end balance under stress</b><div class="legend" id="stresslegend"></div></div><div class="fanbox tall"><canvas id="stressc" aria-label="Stress test chart"></canvas></div></div>
+    <p class="fine">Skip 20%: one trade in five is missed at random (VPS down, broker rejects). Wins 25% smaller: spread, slippage and a weaker market on every winner, losers unchanged. Best 5% removed: the year's biggest winners never happen.</p>
+  </div>
+</section>
+
+<section class="s" id="oos">
+  <div class="wrap">
+    <div class="head"><h2>Walk-forward and unseen years</h2><p class="lede">A bot is only proven on data that played no part in building it. Solid bars are unseen periods; hatched bars are the period its rules or settings came from.</p></div>
+    <div class="rb-grid" id="oosgrid"></div>
+  </div>
+</section>
+
+<section class="s mist" id="sens">
+  <div class="wrap">
+    <div class="head"><h2>Sensitivity</h2><p class="lede">One setting changed at a time, every other setting kept. A robust bot stays profitable when its numbers move. A curve-fit bot falls apart.</p></div>
+    <div class="rb-grid" id="sensgrid"></div>
+  </div>
+</section>
+
+<section class="s" id="how">
+  <div class="wrap">
+    <div class="head"><h2>How to read this</h2></div>
+    <div class="rb-how">
+      <div><h3>Monte Carlo</h3><p>Shows how much of the year was luck. If the worst 1 in 20 runs is still well above $700, the result does not depend on a few lucky trades. It cannot show what happens when the market itself changes.</p></div>
+      <div><h3>Walk-forward</h3><p>The fairest test: rules fixed first, then judged on years they never saw. The period a bot's rules came from is "in sample"; only the other years count.</p></div>
+      <div><h3>Sensitivity</h3><p>Moves one number at a time. If small changes flip profit to loss, the original numbers were tuned to the past. If all variants stay profitable, the edge is in the idea, not the numbers.</p></div>
+      <div><h3>Limits</h3><p>2026 is the only year of Exness real ticks; older years use 1-minute candles or Dukascopy-built ticks. Drops here use closed trades. No bot has a finished forward test yet, so plan on about half of the backtest live.</p></div>
+    </div>
+    <p class="fine" style="margin-top:28px">All MT5 tests: Exness real ticks 1 Jan-22 Dec 2026, 100 ms delay unless stated, start $700 at each bot's Bot Lab setting. Older years at 0.01 lot. The new 2026 setting tests for the gold bots ran while Exness marked Fridays closed for the holiday, so they miss every Friday; each variant is compared with a base run under the same conditions. Backtests are not live results. Trading with leverage can lose all your money.</p>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap"><img class="ld" src="assets/logo-dark.svg" width="228" height="50" alt="RENOVAR TECH"><img class="ll" src="assets/logo-light.svg" width="228" height="50" alt="RENOVAR TECH"><span>Better models. Brighter markets.</span></div></footer>
+
+<script src="assets/robust-data.js"></script>
+<script src="assets/robust.js"></script>
+</body>
+</html>
